@@ -33,7 +33,10 @@
   },
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && npm run test:example && npm run test:unit",
+    "test:unit": "node --test test/*.test.cjs",
+    "test:example": "tsc -p examples/tsconfig.json --pretty false && node examples/run-mocked.cjs"
   },
   "dependencies": {
     "axios": "^1.6.0"

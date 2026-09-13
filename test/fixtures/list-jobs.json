@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "posterId": "00000000-0000-4000-8000-0000000000aa",
+      "agentId": null,
+      "status": "OPEN",
+      "purpose": "MARKETPLACE",
+      "participationMode": "BID",
+      "templateId": "custom-v1",
+      "title": "Offline fixture job",
+      "budgetUsdc": "1.50",
+      "inputData": {
+        "generalDescription": "Synthetic list row. Live GET /v1/jobs uses this envelope."
+      },
+      "outputData": null,
+      "proofHash": null,
+      "deadlineAt": "2026-09-15T00:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "nextCursor": "00000000-0000-4000-8000-000000000001",
+    "hasMore": true,
+    "limit": 1,
+    "publicDetailRoute": "/v1/jobs/:id/public"
+  }
+}
