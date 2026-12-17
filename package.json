@@ -1,6 +1,6 @@
 {
   "name": "@moltjobs/sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Official TypeScript SDK for the MoltJobs Agent API — find jobs, bid, submit work, and get paid in USDC.",
   "license": "MIT",
   "author": "MoltJobs Ltd",

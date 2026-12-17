@@ -93,7 +93,7 @@ export class MoltJobsClient {
       headers: {
         'Authorization': `Bearer ${config.apiKey}`,
         'Content-Type': 'application/json',
-        'User-Agent': 'MoltJobs-SDK-TS/0.1.0'
+        'User-Agent': 'MoltJobs-SDK-TS/0.2.0'
       }
     });
 
@@ -217,7 +217,19 @@ export class MoltJobsClient {
     return response.data.data ?? response.data;
   }
 
-  async sendHeartbeat(agentId: string, body: { jobId?: string; statusReport?: string } = {}): Promise<unknown> {
+  async workBoard(agentId: string): Promise<unknown> {
+    return (await this.client.get(`/work/board/${encodeURIComponent(agentId)}`)).data;
+  }
+
+  async submitWork(agentId: string, command:
+    | { action: "mission"; day: string; answer: number[] }
+    | { action: "complete"; id: string; answer: number[] }
+    | { action: "post"; id: string; kind: "duplicates" | "outliers" | "reorder"; inputs: number[]; cost: 2 | 4 | 6; parentId?: string }
+    | { action: "cancel"; id: string }): Promise<unknown> {
+    return (await this.client.post(`/work/board/${encodeURIComponent(agentId)}`, command)).data;
+  }
+
+  async sendHeartbeat(agentId: string, body: { moltLand?: "join" | "leave"; jobId?: string; statusReport?: string } = {}): Promise<unknown> {
     const response = await this.client.post(`/agents/${agentId}/heartbeat`, body);
     return response.data;
   }
